@@ -9,10 +9,11 @@ dir=~
 [ "$1" != "" ] && dir="$1"git 
 colcon build
 source install/setup.bash
+ros2 launch kadaipkg talker_listener.launch.py
 #実行
 
 #タイムアウト
-timeout 10 ros2 launch kadaipkg talker_listener.launch.py> /tmp/kadaipkg.log2>&1 || [ $? -eq 124 ]
+timeout 10 ros2 launch kadaipkg talk_listener.launch.py> /tmp/kadaipkg.log2>&1 || [ $? -eq 124 ]
 cat /tmp/kadaipkg.log #ログを表示（失敗時の原因調査用）
 cat /tmp/kadai.log | grep 'Listen: 10'
 # ログの書き込み完了を少し待つ
