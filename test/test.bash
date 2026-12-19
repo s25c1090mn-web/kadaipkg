@@ -10,10 +10,9 @@ dir=~
 colcon build
 source install/setup.bash
 #実行
-echo "=== Step 2: Running System & Simulating User Response ==="
-(sleep 22; ros2 topic pub --wait 10 -1 /medicine_response system_msgs/msg/Response "{response: 1}") > /dev/null &
+
 #タイムアウト
-timeout 10 ros2 launch kadaipkg > /tmp/kadaipkg.log2>&1 || [ $? -eq 124 ]
+timeout 10 ros2 launch kadaipkg talker_listener.launch.py> /tmp/kadaipkg.log2>&1 || [ $? -eq 124 ]
 cat /tmp/kadaipkg.log #ログを表示（失敗時の原因調査用）
 cat /tmp/kadai.log | grep 'Listen: 10'
 # ログの書き込み完了を少し待つ
