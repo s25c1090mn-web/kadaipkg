@@ -6,7 +6,7 @@ source /opt/ros/jazzy/setup.bash
 dir="${1:-$GITHUB_WORKSPACE}"
 cd "$dir/ros2_ws"
 dir=~
-[ "$1" != "" ] && dir="$1"
+[ "$1" != "" ] && dir="$1"git 
 colcon build
 source install/setup.bash
 #実行
