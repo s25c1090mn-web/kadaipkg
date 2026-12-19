@@ -6,6 +6,10 @@
   <description>Package for signal filtering</description>
   <maintainer email="s25c1090mn@chibatech.ac.jp">SakuyaFukui</maintainer>
   <license>BSD-3-Clause</license>
+  
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>system_msgs</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
