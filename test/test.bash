@@ -3,9 +3,10 @@
 # SPDX-License-Identifier: BSD-3-Clause
 set -e
 source /opt/ros/jazzy/setup.bash
+dir="${1:-$GITHUB_WORKSPACE}"
+cd "$dir/ros2_ws"
 dir=~
 [ "$1" != "" ] && dir="$1"
-cd $dir/ros2_ws
 colcon build
 source install/setup.bash
 #実行
