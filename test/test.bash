@@ -7,7 +7,7 @@ dir="${1:-$GITHUB_WORKSPACE}"
 cd "$dir/ros2_ws" 
 colcon build
 source install/setup.bash
-ros2 launch kadaipkg talker_listener.launch.py
+ros2 launch kadaipkg talk_listener.launch.py
 #実行
 
 #タイムアウト
