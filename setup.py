@@ -28,6 +28,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+         'send_signal = kadaipkg.send_signal:main',
+         'filtering_signal = kadaipkg.filtering_signal:main',
         ],
     },
 )
