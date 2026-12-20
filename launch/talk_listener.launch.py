@@ -7,16 +7,14 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     return LaunchDescription([
-        Node(
+         Node(
             package='kadaipkg',
-            executable='talker',
-            name='talker',
+            executable='send_signal',
             output='screen',
         ),
         Node(
             package='kadaipkg',
-            executable='listener',
-            name='listener',
+            executable='filtering_signal',
             output='screen',
         ),
     ])
