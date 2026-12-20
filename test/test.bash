@@ -8,6 +8,15 @@ cd "$dir/ros2_ws"
 colcon build
 source install/setup.bash
 ros2 launch kadaipkg talk_listener.launch.py
+echo "===== launch source ====="
+find src/kadaipkg -maxdepth 3 -type f | sort
+echo "===== installed launch ====="
+find install/kadaipkg/share/kadaipkg -maxdepth 3 -type f | sort
+
+echo "===== setup.py glob ====="
+cd src/kadaipkg
+python3 -c "from glob import glob; print(glob('launch/*.launch.py'))"
+cd ../..
 #実行
 
 #タイムアウト
