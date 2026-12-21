@@ -29,9 +29,13 @@ sleep 2
 #判定
 LOG=/tmp/kadaipkg.log
 # 通信確認
-if grep -q "Listen: 10" "$LOG"; then
-    echo "Test 1: Node Communication... PASSED"
+# ログの書き込み完了を少し待つ
+sleep 2
+LOG=/tmp/kadaipkg.log
+# 通信・フィルタリング確認
+if grep -q "raw data:" "$LOG" && grep -q "filtered data:" "$LOG"; then
+    echo "Test 1: Signal Filtering... PASSED"
 else
-    echo "Test 1: Node Communication... FAILED"
+    echo "Test 1: Signal Filtering... FAILED"
     exit 1
 fi
