@@ -19,13 +19,20 @@ python3 -c "from glob import glob; print(glob('launch/*.launch.py'))"
 cd ../..
 #実行
 
-#タイムアウト
-timeout 10 ros2 launch kadaipkg talk_listener.launch.py> /tmp/kadaipkg.log2>&1 || [ $? -eq 124 ]
-cat /tmp/kadaipkg.log #ログを表示（失敗時の原因調査用）
-cat /tmp/kadai.log | grep 'Listen: 10'
+# 10秒間 launch を実行
+LOG=/tmp/kadaipkg.log
+timeout 10 ros2 launch kadaipkg talk_listener.launch.py \
+    > "$LOG" 2>&1 || [ $? -eq 124 ]
+# ログ表示
+cat "$LOG"
 # ログの書き込み完了を少し待つ
 sleep 2
 #判定
 LOG=/tmp/kadaipkg.log
-#通信成立するか
-if grep -qi "status:" $LOG; then echo "Test 1: Node Communication... PASSED"; else echo "Test 1: FAILED"; exit 1; fi
+# 通信確認
+if grep -q "Listen: 10" "$LOG"; then
+    echo "Test 1: Node Communication... PASSED"
+else
+    echo "Test 1: Node Communication... FAILED"
+    exit 1
+fi
