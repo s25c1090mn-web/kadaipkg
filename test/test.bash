@@ -1,6 +1,8 @@
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 SakuyaFukui
 # SPDX-License-Identifier: BSD-3-Clause
+apt-get update
+apt-get install -y python3-matplotlib
 set -e
 source /opt/ros/jazzy/setup.bash
 dir="${1:-$GITHUB_WORKSPACE}"
