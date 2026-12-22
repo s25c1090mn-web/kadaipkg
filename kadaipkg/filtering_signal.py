@@ -49,8 +49,9 @@ class Listener(Node):
         self.fig.canvas.draw_idle()
         self.fig.canvas.flush_events()
 
-def main():
+def main(self):
     rclpy.init()
+    self.get_logger().info(f"raw data: {self.raw_data:.4f} | filtered data: {self.filtered:.4f}")
     listener = Listener()
     try:
         rclpy.spin(listener)
