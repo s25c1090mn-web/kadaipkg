@@ -19,14 +19,13 @@ class Listener(Node):
         plt.ion()
         self.fig, self.ax = plt.subplots(figsize=(10, 6))
         self.raw_line, = self.ax.plot([], [], label="raw_signal")
-        self.filtered_line, = self.ax.plot([], [], label="filtered_signal,α=0.4")
+        self.filtered_line, = self.ax.plot([], [], label="filtered_signal,α={self.alpha}")
         self.ax.set_xlabel("Time [s]")
         self.ax.set_ylabel("Signal")
         self.ax.grid()
         self.fig.subplots_adjust(left=0.1,bottom=0.15,right=0.78,top=0.9)
         self.fig.legend(handles=[self.raw_line, self.filtered_line],loc="upper right",bbox_to_anchor=(0.98, 0.95))
         self.fig.canvas.draw()
-
     def cb(self, msg):
         raw = msg.data
         current_time = time.time() - self.start_time
@@ -39,8 +38,8 @@ class Listener(Node):
         self.raw_data.append(raw)
         self.filtered_data.append(self.filtered)
         self.previous_time = current_time
+        self.get_logger().info("raw data: %10.4f | filtered data: %10.4f"% (raw,self.filtered))
         self.update_graph()
-
     def update_graph(self):
         self.raw_line.set_data(self.t, self.raw_data)
         self.filtered_line.set_data(self.t, self.filtered_data)
@@ -48,10 +47,8 @@ class Listener(Node):
         self.ax.autoscale_view()
         self.fig.canvas.draw_idle()
         self.fig.canvas.flush_events()
-
-def main(self):
+def main():
     rclpy.init()
-    self.get_logger().info(f"raw data: {self.raw_data:.4f} | filtered data: {self.filtered:.4f}")
     listener = Listener()
     try:
         rclpy.spin(listener)
