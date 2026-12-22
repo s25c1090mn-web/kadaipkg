@@ -32,7 +32,12 @@ LOG=/tmp/kadaipkg.log
 # ログの書き込み完了を少し待つ
 sleep 2
 LOG=/tmp/kadaipkg.log
-# 通信・フィルタリング確認
+
+timeout 10 ros2 launch kadaipkg talk_listener.launch.py \
+    > "$LOG" 2>&1 || [ $? -eq 124 ]
+
+echo "===== ROS 2 launch log ====="
+cat "$LOG"
 if grep -q "raw data:" "$LOG" && grep -q "filtered data:" "$LOG"; then
     echo "Test 1: Signal Filtering... PASSED"
 else
