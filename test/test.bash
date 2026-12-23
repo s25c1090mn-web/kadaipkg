@@ -8,7 +8,7 @@ apt-get install -y python3-matplotlib
 
 source /opt/ros/jazzy/setup.bash
 dir="${1:-$GITHUB_WORKSPACE}"
-cd "$dir/ros2_ws" 
+cd "$dir/ros2_ws"
 colcon build
 colcon test --packages-select kadaipkg
 colcon test-result --verbose
