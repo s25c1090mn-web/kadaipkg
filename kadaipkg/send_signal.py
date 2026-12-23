@@ -10,8 +10,8 @@ from std_msgs.msg import Float32
 
 class Talker(Node):                 # 変更: Nodeクラスを継承したクラスを作成
     def __init__(self):             # オブジェクトができたときに呼ばれる
-        super().__init__('talker')  # Nodeのオブジェクトとしての初期化
-        self.pub = self.create_publisher(Float32, 'countup', 10)
+        super().__init__('signal_publisher')  # Nodeのオブジェクトとしての初期化
+        self.pub = self.create_publisher(Float32, 'signal_filter', 10)
         self.create_timer(0.01, self.cb)
         self.t = 0
 

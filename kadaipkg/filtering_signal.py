@@ -13,7 +13,7 @@ from std_msgs.msg import Float32
 class Listener(Node):
 
     def __init__(self):
-        super().__init__('listener')
+        super().__init__('signal_filter')
 
         self.previous_time = None
         self.gap_threshold = 0.5
