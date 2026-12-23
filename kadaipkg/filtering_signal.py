@@ -1,3 +1,6 @@
+#!/usr/bin/python3
+# SPDX-FileCopyrightText: 2026 Sakuya FUkui
+# SPDX-License-Identifier: BSD-3-Clause
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32
@@ -19,7 +22,7 @@ class Listener(Node):
         plt.ion()
         self.fig, self.ax = plt.subplots(figsize=(10, 6))
         self.raw_line, = self.ax.plot([], [], label="raw_signal")
-        self.filtered_line, = self.ax.plot([], [], label="filtered_signal,α={self.alpha}")
+        self.filtered_line, = self.ax.plot([], [], label=f"filtered_signal, α={self.alpha}")
         self.ax.set_xlabel("Time [s]")
         self.ax.set_ylabel("Signal")
         self.ax.grid()
