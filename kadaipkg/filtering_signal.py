@@ -1,12 +1,15 @@
 #!/usr/bin/python3
 # SPDX-FileCopyrightText: 2026 Sakuya Fukui
 # SPDX-License-Identifier: BSD-3-Clause
+import matplotlib.pyplot as plt
+
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float32
-import matplotlib.pyplot as plt
 from collections import deque
 import time
+
+
 class Listener(Node):
     def __init__(self):
         super().__init__("listener")
