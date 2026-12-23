@@ -1,3 +1,6 @@
+#!/usr/bin/python3
+# SPDX-FileCopyrightText: 2026 Sakuya FUkui
+# SPDX-License-Identifier: BSD-3-Clause
 import rclpy
 import math
 from rclpy.node import Node
@@ -16,4 +19,10 @@ class Talker(Node):                #変更: Nodeクラスを継承したクラ�
 def main():
     rclpy.init()
     node = Talker() 
-    rclpy.spin(node)            #実行（無限ループ。タイマーや送受信を処理し続ける）
+    try:
+       rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()
