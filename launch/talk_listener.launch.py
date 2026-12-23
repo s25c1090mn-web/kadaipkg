@@ -7,7 +7,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     return LaunchDescription([
-         Node(
+        Node(
             package='kadaipkg',
             executable='send_signal',
             output='screen',
