@@ -23,7 +23,7 @@ class Listener(Node):
         self.t = deque(maxlen=100)
         self.raw_data = deque(maxlen=100)
         self.filtered_data = deque(maxlen=100)
-        self.sub = self.create_subscription(Float32, 'countup', self.cb, 10)
+        self.sub = self.create_subscription(Float32, 'signal_filter', self.cb, 10)
         plt.ion()
         self.fig, self.ax = plt.subplots(figsize=(10, 6))
         self.raw_line, = self.ax.plot([], [], label='raw_signal')
