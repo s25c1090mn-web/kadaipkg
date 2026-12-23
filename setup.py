@@ -22,7 +22,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='SakuyaFukui',
+    maintainer='Sakuya Fukui',
     maintainer_email='s25c1090mn@chibatech.ac.jp',
     description='Package for signal filtering',
     license='BSD-3-Clause',

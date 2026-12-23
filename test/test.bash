@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-FileCopyrightText: 2026 SakuyaFukui
+# SPDX-FileCopyrightText: 2026 Sakuya Fukui
 # SPDX-License-Identifier: BSD-3-Clause
 set -e
 
