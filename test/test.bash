@@ -13,28 +13,14 @@ echo "===== launch source ====="
 find src/kadaipkg -maxdepth 3 -type f | sort
 echo "===== installed launch ====="
 find install/kadaipkg/share/kadaipkg -maxdepth 3 -type f | sort
-
 echo "===== setup.py glob ====="
 cd src/kadaipkg
 python3 -c "from glob import glob; print(glob('launch/*.launch.py'))"
 cd ../..
-#実行
-
-# 10秒間 launch を実行
-LOG=/tmp/kadaipkg.log
-timeout 10 ros2 launch kadaipkg talk_listener.launch.py \
-    > "$LOG" 2>&1 || [ $? -eq 124 ]
-# ログ表示
-cat "$LOG"
-# ログの書き込み完了を少し待つ
-sleep 2
-#判定
-LOG=/tmp/kadaipkg.log
 # 通信確認
 # ログの書き込み完了を少し待つ
 sleep 2
 LOG=/tmp/kadaipkg.log
-
 timeout 10 ros2 launch kadaipkg talk_listener.launch.py \
     > "$LOG" 2>&1 || [ $? -eq 124 ]
 
