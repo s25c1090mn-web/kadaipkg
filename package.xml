@@ -4,7 +4,7 @@
   <name>kadaipkg</name>
   <version>0.0.0</version>
   <description>Package for signal filtering</description>
-  <maintainer email="s25c1090mn@chibatech.ac.jp">SakuyaFukui</maintainer>
+  <maintainer email="s25c1090mn@chibatech.ac.jp">Sakuya Fukui</maintainer>
   <license>BSD-3-Clause</license>
   
   <exec_depend>rclpy</exec_depend>
