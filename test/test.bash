@@ -1,13 +1,17 @@
 #!/bin/bash
 # SPDX-FileCopyrightText: 2026 SakuyaFukui
 # SPDX-License-Identifier: BSD-3-Clause
+set -e
+
 apt-get update
 apt-get install -y python3-matplotlib
-set -e
+
 source /opt/ros/jazzy/setup.bash
 dir="${1:-$GITHUB_WORKSPACE}"
 cd "$dir/ros2_ws" 
 colcon build
+colcon test --packages-select kadaipkg
+colcon test-result --verbose
 source install/setup.bash
 echo "===== launch source ====="
 find src/kadaipkg -maxdepth 3 -type f | sort
