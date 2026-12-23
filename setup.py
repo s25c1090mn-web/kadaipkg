@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-# SPDX-FileCopyrightText: 2026 Sakuya FUkui
+# SPDX-FileCopyrightText: 2026 Sakuya Fukui
 # SPDX-License-Identifier: BSD-3-Clause
 import os
 from glob import glob
