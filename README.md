@@ -1,6 +1,6 @@
-## kadaipkg
- ロボットシステム学
-## 概要
+### kadaipkg
+ ロボットシステム学課題2
+### 概要
  疑似的な入力信号とその信号をローパスフィルタに通した後の信号をリアルタイムで時間波形表示するROS2パッケージです。
  
 ## トピック
@@ -9,7 +9,7 @@
 - /filtering_signal
   - 受け取った疑似入力信号をローパスフィルタに通し、通す前と通した後の結果の両方を時間波形表示する
     
-## 動作環境
+### 動作環境
  - Ubuntu 24.04 LTS / ROS 2 Jazzy
    
 ## 必要なライブラリ
@@ -20,7 +20,7 @@ $ sudo apt update
 $ sudo apt install python3-matplotlib
 ```
 
-## インストール手順
+### インストール手順
 ```
 $ cd ~/ros2_ws/src
 $ git clone https://github.com/s25c1090mn-web/kadaipkg.git
@@ -29,7 +29,7 @@ $ colcon build --packages-select kadaipkg
 $ source install/setup.bash
 ```
 
-## 実行方法と出力例
+### 実行方法と出力例
 以下の方法でノードを起動します。
 ```
 $ ros2 launch kadaipkg talk_listener.launch.py
@@ -38,6 +38,6 @@ $ ros2 launch kadaipkg talk_listener.launch.py
 ![出力例](image/Output_waveform.png)
 
 
-## ライセンス
+### ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されています。
 - © 2026 Sakuya Fukui
