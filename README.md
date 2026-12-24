@@ -18,7 +18,7 @@ $$
 - filtering_signal
   - 受信した信号にローパスフィルタを適用し、
     フィルタ適用前後の信号をリアルタイムで表示する。
- ### トピック
+### トピック
 - /signal_filter
   - メッセージ型: std_msgs/msg/Float32
   - Publisher: send_signal
@@ -30,13 +30,13 @@ $$
 ### 必要なライブラリ
 ノードを実行するにあたり以下のパッケージをインストールする必要があります。
 - python3-matplotlib
-```
+```bash
 $ sudo apt update
 $ sudo apt install python3-matplotlib
 ```
 
 ## インストール手順
-```
+```bash
 $ cd ~/ros2_ws/src
 $ git clone https://github.com/s25c1090mn-web/kadaipkg.git
 $ cd ~/ros2_ws
@@ -46,7 +46,7 @@ $ source install/setup.bash
 
 ## 実行方法と出力例
 以下の方法でノードを起動します。
-```
+```bash
 $ ros2 launch kadaipkg talk_listener.launch.py
 ```
 出力例の画像は、リアルタイムで表示される時間波形を切り取ったものです。
