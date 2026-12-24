@@ -34,7 +34,7 @@ $ source install/setup.bash
 ```
 $ ros2 launch kadaipkg talk_listener.launch.py
 ```
-
+![出力例](image/output waveform.png)
 
 ## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されています。
