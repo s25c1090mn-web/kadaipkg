@@ -47,7 +47,7 @@ $ source install/setup.bash
 ## 実行方法と出力例
 以下の方法でノードを起動します。
 ```bash
-$ ros2 launch kadaipkg talk_listener.launch.py
+$ ros2 launch kadaipkg signal_filter.launch.py
 ```
 出力例の画像は、リアルタイムで表示される時間波形を切り取ったものです。
 ![出力例](image/Output_waveform.png)
