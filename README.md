@@ -18,6 +18,11 @@ $$
 - filtering_signal
   - 受信した信号にローパスフィルタを適用し、
     フィルタ適用前後の信号をリアルタイムで表示する。
+ ### トピック
+- /signal_filter
+  - メッセージ型: std_msgs/msg/Float32
+  - Publisher: send_signal
+  - Subscriber: filtering_signal
 
 ## 動作環境
  - Ubuntu 24.04 LTS / ROS 2 Jazzy
