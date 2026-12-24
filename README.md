@@ -12,12 +12,13 @@ y[n] &= \alpha x[n] + (1-\alpha)y[n-1] \\
 \end{aligned}
 $$
 
-### トピック
-- /send_signal
-  - 疑似入力信号を0.01秒ごとにfiltering_signalに送る
-- /filtering_signal
-  - 受け取った疑似入力信号をローパスフィルタに通し、通す前と通した後の結果の両方を時間波形表示する
-    
+### ノード
+- `send_signal`
+  - 疑似入力信号を0.01秒ごとに送信する。
+- `filtering_signal`
+  - 受信した信号にローパスフィルタを適用し、
+    フィルタ適用前後の信号をリアルタイムで表示する。
+
 ## 動作環境
  - Ubuntu 24.04 LTS / ROS 2 Jazzy
    
