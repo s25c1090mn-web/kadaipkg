@@ -1,9 +1,18 @@
 ## kadaipkg
- ロボットシステム学
+ ロボットシステム学課題2
 ## 概要
  疑似的な入力信号とその信号をローパスフィルタに通した後の信号をリアルタイムで時間波形表示するROS2パッケージです。
+
+ 以下は今回用いたローパスフィルタの式とαの値です。
  
-## トピック
+$$
+\begin{aligned}
+y[n] &= \alpha x[n] + (1-\alpha)y[n-1] \\
+\alpha &= 0.4
+\end{aligned}
+$$
+
+### トピック
 - /send_signal
   - 疑似入力信号を0.01秒ごとにfiltering_signalに送る
 - /filtering_signal
@@ -12,7 +21,7 @@
 ## 動作環境
  - Ubuntu 24.04 LTS / ROS 2 Jazzy
    
-## 必要なライブラリ
+### 必要なライブラリ
 ノードを実行するにあたり以下のパッケージをインストールする必要があります。
 - python3-matplotlib
 ```
@@ -34,7 +43,9 @@ $ source install/setup.bash
 ```
 $ ros2 launch kadaipkg talk_listener.launch.py
 ```
-![出力例](image/output_waveform.png)
+出力例の画像は、リアルタイムで表示される時間波形を切り取ったものです。
+![出力例](image/Output_waveform.png)
+
 
 ## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されています。
