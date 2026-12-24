@@ -13,9 +13,9 @@ y[n] &= \alpha x[n] + (1-\alpha)y[n-1] \\
 $$
 
 ### ノード
-- `send_signal`
+- send_signal
   - 疑似入力信号を0.01秒ごとに送信する。
-- `filtering_signal`
+- filtering_signal
   - 受信した信号にローパスフィルタを適用し、
     フィルタ適用前後の信号をリアルタイムで表示する。
 
