@@ -25,7 +25,7 @@ cd ../..
 # ログの書き込み完了を少し待つ
 sleep 2
 LOG=/tmp/kadaipkg.log
-timeout 10 ros2 launch kadaipkg talk_listener.launch.py \
+timeout 10 ros2 launch kadaipkg signal_filter.launch.py \
     > "$LOG" 2>&1 || [ $? -eq 124 ]
 
 echo "===== ROS 2 launch log ====="
