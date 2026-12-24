@@ -5,7 +5,6 @@
  
  $$
  y[n] = \alpha x[n] + (1-\alpha)y[n-1]
- 
  \alpha = 0.4 としています
  $$
  
