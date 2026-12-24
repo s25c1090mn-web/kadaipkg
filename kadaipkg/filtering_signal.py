@@ -13,7 +13,7 @@ from std_msgs.msg import Float32
 class Listener(Node):
 
     def __init__(self):
-        super().__init__('signal_filter')
+        super().__init__('filtering_signal')
 
         self.previous_time = None
         self.gap_threshold = 0.5
@@ -23,7 +23,7 @@ class Listener(Node):
         self.t = deque(maxlen=100)
         self.raw_data = deque(maxlen=100)
         self.filtered_data = deque(maxlen=100)
-        self.sub = self.create_subscription(Float32, 'filtering_signal', self.cb, 10)
+        self.sub = self.create_subscription(Float32, 'signal_filter', self.cb, 10)
         plt.ion()
         self.fig, self.ax = plt.subplots(figsize=(10, 6))
         self.raw_line, = self.ax.plot([], [], label='raw_signal')
