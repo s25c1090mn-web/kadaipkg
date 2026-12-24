@@ -36,6 +36,8 @@ $ ros2 launch kadaipkg talk_listener.launch.py
 ```
 ![出力例](image/Output_waveform.png)
 
+出力例の画像は、リアルタイムで表示される時間波形を切り取ったものです。
+
 ## ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されています。
 - © 2026 Sakuya Fukui
